@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: tg-forwarder
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn -w 1 --threads 8 -b 0.0.0.0:$PORT app:app
+    envVars:
+      - key: TG_API_ID
+        sync: false
+      - key: TG_API_HASH
+        sync: false
+      - key: SESSION_KEY
+        generateValue: true
+      - key: FLASK_SECRET
+        generateValue: true
+      - key: MIN_DELAY
+        value: "5"
+      - key: HTTPS_ONLY
+        value: "1"
+      - key: PYTHON_VERSION
+        value: "3.11.9"
